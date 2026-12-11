@@ -3,6 +3,9 @@
 All runs used the local Ollama model `llama3.1:8b` at `temperature=0.0`.
 All sample outputs below are copied from real runs.
 
+**Who did what:** Claude Code wrote the prompts and the retriever code, ran the checks and drafted this
+writeup, following my instructions. I directed the setup and the scope, and asked for the final checks.
+
 | Technique | Check result |
 |---|---|
 | K-shot prompting | 4/4 PASS |
@@ -10,7 +13,7 @@ All sample outputs below are copied from real runs.
 | Tool calling | PASS (`order_id='4412'`) |
 | RAG | 3/3 PASS |
 
-To measure what each prompt contributed, I also ran every task once with an
+To measure what each prompt contributed, every task was also run once with an
 **empty system prompt** (the baseline). Those baseline results are summarized in each section.
 
 ---
@@ -126,8 +129,8 @@ Never guess or invent an order status. After the tool returns, give the customer
 - `get_order_status`: *"Look up the current status of a customer's order (e.g. processing, shipped, delivery date). Call this whenever a customer asks about an order, its status, or its delivery."*
 - `order_id`: *"The order number exactly as written in the customer's message, digits only, e.g. '4412'."*
 
-**Sample input / output** (complete loop: the starter check stops after the tool call, so I
-sent the tool result back to the model for the final reply)
+**Sample input / output** (complete loop: the starter check stops after the tool call, so
+the tool result was sent back to the model separately for the final reply)
 - Input: `Hi, can you check on order 4412 for me?`
 - Tool call: `get_order_status({'order_id': '4412'})` → `shipped, arriving Friday`
 - Final reply: `Your order 4412 has shipped and is expected to arrive on Friday. Is there anything else I can help you with?`
